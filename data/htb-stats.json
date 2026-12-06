@@ -1,3 +1,75 @@
 {
-  "stats": null
+  "stats": {
+    "username": "PJPlays",
+    "rankLabel": "Hacker",
+    "nextRank": "Pro Hacker",
+    "rankProgress": 0,
+    "globalRank": 982,
+    "points": 8,
+    "machinesRooted": 21,
+    "userFlags": 22,
+    "bloods": 0,
+    "respects": 1,
+    "country": "India",
+    "profileUrl": "https://app.hackthebox.com/public/users/1910661",
+    "updatedAt": "2026-12-06T18:28:36+00:00"
+  },
+  "recent": [
+    {
+      "name": "Touch",
+      "type": "root",
+      "date": "2026-10-19T18:34:45.000Z",
+      "points": 20,
+      "blood": false
+    },
+    {
+      "name": "Touch",
+      "type": "user",
+      "date": "2026-10-14T12:30:15.000Z",
+      "points": 10,
+      "blood": false
+    },
+    {
+      "name": "Cohort",
+      "type": "root",
+      "date": "2026-08-16T09:41:05.000Z",
+      "points": 20,
+      "blood": false
+    },
+    {
+      "name": "Cohort",
+      "type": "user",
+      "date": "2026-08-16T09:18:16.000Z",
+      "points": 10,
+      "blood": false
+    },
+    {
+      "name": "Connected",
+      "type": "root",
+      "date": "2026-06-07T17:51:31.000Z",
+      "points": 20,
+      "blood": false
+    },
+    {
+      "name": "Connected",
+      "type": "user",
+      "date": "2026-06-07T11:13:28.000Z",
+      "points": 10,
+      "blood": false
+    },
+    {
+      "name": "DevHub",
+      "type": "root",
+      "date": "2026-06-03T12:41:08.000Z",
+      "points": 0,
+      "blood": false
+    },
+    {
+      "name": "DevHub",
+      "type": "user",
+      "date": "2026-06-03T11:28:59.000Z",
+      "points": 0,
+      "blood": false
+    }
+  ]
 }

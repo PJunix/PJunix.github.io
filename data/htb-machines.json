@@ -1,14 +1,15 @@
 {
   "machines": [
     {
-      "name": "Cap",
+      "name": "Touch",
       "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90d2-73c7-4da0-a15f-662bbc048868.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/351",
-      "htb": "https://app.hackthebox.com/machines/Cap",
+      "os": "Windows",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/a2cc2bba-5e0b-41f2-842e-2f3d3cee8d22-1789977906.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/987",
+      "htb": "https://app.hackthebox.com/machines/Touch",
       "walkthrough": null,
-      "machineId": 351
+      "machineId": 987,
+      "rootedAt": "2026-10-19T18:34:45.000Z"
     },
     {
       "name": "Cohort",
@@ -18,7 +19,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/933",
       "htb": "https://app.hackthebox.com/machines/Cohort",
       "walkthrough": null,
-      "machineId": 933
+      "machineId": 933,
+      "rootedAt": "2026-08-16T09:41:05.000Z"
     },
     {
       "name": "Connected",
@@ -28,7 +30,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/906",
       "htb": "https://app.hackthebox.com/machines/Connected",
       "walkthrough": null,
-      "machineId": 906
+      "machineId": 906,
+      "rootedAt": "2026-06-07T17:51:31.000Z"
     },
     {
       "name": "DevHub",
@@ -38,7 +41,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/903",
       "htb": "https://app.hackthebox.com/machines/DevHub",
       "walkthrough": null,
-      "machineId": 903
+      "machineId": 903,
+      "rootedAt": "2026-06-03T12:41:08.000Z"
     },
     {
       "name": "Reactor",
@@ -48,17 +52,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/900",
       "htb": "https://app.hackthebox.com/machines/Reactor",
       "walkthrough": null,
-      "machineId": 900
-    },
-    {
-      "name": "TwoMillion",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90cd-c843-47e4-97f7-c0a2d69b78ce.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/547",
-      "htb": "https://app.hackthebox.com/machines/TwoMillion",
-      "walkthrough": null,
-      "machineId": 547
+      "machineId": 900,
+      "rootedAt": "2026-05-31T17:49:36.000Z"
     },
     {
       "name": "Facts",
@@ -68,7 +63,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/829",
       "htb": "https://app.hackthebox.com/machines/Facts",
       "walkthrough": null,
-      "machineId": 829
+      "machineId": 829,
+      "rootedAt": "2026-02-24T05:42:46.000Z"
     },
     {
       "name": "Browsed",
@@ -78,7 +74,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/820",
       "htb": "https://app.hackthebox.com/machines/Browsed",
       "walkthrough": null,
-      "machineId": 820
+      "machineId": 820,
+      "rootedAt": "2026-01-21T06:28:15.000Z"
     },
     {
       "name": "Gavel",
@@ -88,7 +85,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/811",
       "htb": "https://app.hackthebox.com/machines/Gavel",
       "walkthrough": null,
-      "machineId": 811
+      "machineId": 811,
+      "rootedAt": "2026-01-12T14:21:55.000Z"
     },
     {
       "name": "Conversor",
@@ -98,7 +96,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/787",
       "htb": "https://app.hackthebox.com/machines/Conversor",
       "walkthrough": null,
-      "machineId": 787
+      "machineId": 787,
+      "rootedAt": "2025-12-31T11:27:43.000Z"
     },
     {
       "name": "Imagery",
@@ -108,87 +107,8 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/751",
       "htb": "https://app.hackthebox.com/machines/Imagery",
       "walkthrough": null,
-      "machineId": 751
-    },
-    {
-      "name": "Expressway",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fe456df-b95f-4a33-9a4c-9cdeecc6c08d.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/736",
-      "htb": "https://app.hackthebox.com/machines/Expressway",
-      "walkthrough": null,
-      "machineId": 736
-    },
-    {
-      "name": "Soulmate",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fc816a0-cb01-44bf-a506-fb86f93bf8bd.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/721",
-      "htb": "https://app.hackthebox.com/machines/Soulmate",
-      "walkthrough": null,
-      "machineId": 721
-    },
-    {
-      "name": "CodePartTwo",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f7fc279-ccc7-4d3a-a99b-02aeab299881.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/692",
-      "htb": "https://app.hackthebox.com/machines/CodePartTwo",
-      "walkthrough": null,
-      "machineId": 692
-    },
-    {
-      "name": "Editor",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f5d66d4-6fd5-4de0-808b-fd1568184c8e.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/684",
-      "htb": "https://app.hackthebox.com/machines/Editor",
-      "walkthrough": null,
-      "machineId": 684
-    },
-    {
-      "name": "Era",
-      "difficulty": "Medium",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f5d65f2-ce76-4699-b5d0-9175d7363f6c.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/683",
-      "htb": "https://app.hackthebox.com/machines/Era",
-      "walkthrough": null,
-      "machineId": 683
-    },
-    {
-      "name": "Outbound",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f3b3364-199d-486b-8c7a-a4c473c5b730.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/672",
-      "htb": "https://app.hackthebox.com/machines/Outbound",
-      "walkthrough": null,
-      "machineId": 672
-    },
-    {
-      "name": "Artificial",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f2d4814-df9d-4360-a10d-252532a053a7.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/668",
-      "htb": "https://app.hackthebox.com/machines/Artificial",
-      "walkthrough": null,
-      "machineId": 668
-    },
-    {
-      "name": "Planning",
-      "difficulty": "Easy",
-      "os": "Linux",
-      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9ebe5c8d-6e00-4302-98b4-163d67362571.png",
-      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/660",
-      "htb": "https://app.hackthebox.com/machines/Planning",
-      "walkthrough": null,
-      "machineId": 660
+      "machineId": 751,
+      "rootedAt": "2025-09-28T05:28:22.000Z"
     },
     {
       "name": "Strutted",
@@ -198,7 +118,118 @@
       "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/644",
       "htb": "https://app.hackthebox.com/machines/Strutted",
       "walkthrough": null,
-      "machineId": 644
+      "machineId": 644,
+      "rootedAt": "2025-09-27T16:56:14.000Z"
+    },
+    {
+      "name": "TwoMillion",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90cd-c843-47e4-97f7-c0a2d69b78ce.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/547",
+      "htb": "https://app.hackthebox.com/machines/TwoMillion",
+      "walkthrough": null,
+      "machineId": 547,
+      "rootedAt": "2025-09-27T09:47:06.000Z"
+    },
+    {
+      "name": "Expressway",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fe456df-b95f-4a33-9a4c-9cdeecc6c08d.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/736",
+      "htb": "https://app.hackthebox.com/machines/Expressway",
+      "walkthrough": null,
+      "machineId": 736,
+      "rootedAt": "2025-09-21T18:03:35.000Z"
+    },
+    {
+      "name": "Era",
+      "difficulty": "Medium",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f5d65f2-ce76-4699-b5d0-9175d7363f6c.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/683",
+      "htb": "https://app.hackthebox.com/machines/Era",
+      "walkthrough": null,
+      "machineId": 683,
+      "rootedAt": "2025-09-19T18:10:25.000Z"
+    },
+    {
+      "name": "Outbound",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f3b3364-199d-486b-8c7a-a4c473c5b730.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/672",
+      "htb": "https://app.hackthebox.com/machines/Outbound",
+      "walkthrough": null,
+      "machineId": 672,
+      "rootedAt": "2025-09-16T19:00:17.000Z"
+    },
+    {
+      "name": "Soulmate",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fc816a0-cb01-44bf-a506-fb86f93bf8bd.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/721",
+      "htb": "https://app.hackthebox.com/machines/Soulmate",
+      "walkthrough": null,
+      "machineId": 721,
+      "rootedAt": "2025-09-10T10:47:31.000Z"
+    },
+    {
+      "name": "Planning",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9ebe5c8d-6e00-4302-98b4-163d67362571.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/660",
+      "htb": "https://app.hackthebox.com/machines/Planning",
+      "walkthrough": null,
+      "machineId": 660,
+      "rootedAt": "2025-09-01T15:29:02.000Z"
+    },
+    {
+      "name": "CodePartTwo",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f7fc279-ccc7-4d3a-a99b-02aeab299881.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/692",
+      "htb": "https://app.hackthebox.com/machines/CodePartTwo",
+      "walkthrough": null,
+      "machineId": 692,
+      "rootedAt": "2025-08-31T11:48:01.000Z"
+    },
+    {
+      "name": "Cap",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90d2-73c7-4da0-a15f-662bbc048868.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/351",
+      "htb": "https://app.hackthebox.com/machines/Cap",
+      "walkthrough": null,
+      "machineId": 351,
+      "rootedAt": "2025-08-27T07:00:11.000Z"
+    },
+    {
+      "name": "Artificial",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f2d4814-df9d-4360-a10d-252532a053a7.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/668",
+      "htb": "https://app.hackthebox.com/machines/Artificial",
+      "walkthrough": null,
+      "machineId": 668,
+      "rootedAt": "2025-08-23T18:00:56.000Z"
+    },
+    {
+      "name": "Editor",
+      "difficulty": "Easy",
+      "os": "Linux",
+      "logo": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f5d66d4-6fd5-4de0-808b-fd1568184c8e.png",
+      "achievement": "https://labs.hackthebox.com/achievement/machine/1910661/684",
+      "htb": "https://app.hackthebox.com/machines/Editor",
+      "walkthrough": null,
+      "machineId": 684,
+      "rootedAt": "2025-08-18T15:48:49.000Z"
     }
   ]
 }
