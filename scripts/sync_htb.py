@@ -207,48 +207,49 @@ def fetch_profile() -> dict:
 # Activity -> machines
 # --------------------------------------------------------------------------- #
 
-ACTIVITY_PATHS = (
-    "/user/profile/activity/{uid}",
-    "/profile/activity/{uid}",
-    "/v5/user/profile/activity/{uid}",
-    "/v5/user/{uid}/activity",
-)
+ACTIVITY_PATH = "/v5/user/profile/activity/{uid}?page={page}"
+MACHINE_OWN_TYPES = {"user", "root"}
 
 
 def fetch_activity() -> list[dict]:
-    """Recent owns. Optional: HTB has moved this endpoint before."""
-    items = None
-    for template in ACTIVITY_PATHS:
-        path = template.format(uid=USER_ID)
-        payload = get_json(path, required=False)
-        if payload is None:
-            continue
-        found = unwrap(payload, "profile", "activity")
-        if not isinstance(found, list):
-            found = unwrap(payload, "data")
-        if isinstance(found, list):
-            print(f"  activity from {path}")
-            items = found
+    """Every own on the profile, newest first (paginated v5 endpoint).
+
+    Optional: if HTB moves it again, the sync still updates stats and seasons.
+    """
+    items, page, last_page = [], 1, 1
+    while page <= last_page and page <= 50:
+        payload = get_json(ACTIVITY_PATH.format(uid=USER_ID, page=page), required=False)
+        data = unwrap(payload, "data") if isinstance(payload, dict) else None
+        if not isinstance(data, list):
+            if page == 1:
+                print("  activity unavailable; skipping owns history")
+                return []
             break
-    if items is None:
-        print("  activity unavailable on all known endpoints; skipping recent owns")
-        return []
+        items.extend(i for i in data if isinstance(i, dict))
+        meta = payload.get("meta") or {}
+        last_page = as_int(meta.get("lastPage")) or page
+        page += 1
+
+    types = sorted({str(i.get("type")) for i in items})
+    print(f"  activity: {len(items)} entries over {page - 1} page(s); types seen: {', '.join(types)}")
 
     activity = []
     for item in items:
-        if not isinstance(item, dict):
-            continue
-        if str(pick(item, "object_type", "objectType", default="")).lower() != "machine":
-            continue
+        own_type = str(pick(item, "type", default="")).lower()
+        if own_type not in MACHINE_OWN_TYPES:
+            continue        # challenges, sherlocks, fortresses...
         activity.append({
-            "machineId": as_int(pick(item, "id", "object_id", "objectId")),
+            "machineId": as_int(pick(item, "id")),
             "name": pick(item, "name"),
-            "type": str(pick(item, "type", default="")).lower(),   # "user" or "root"
-            "date": pick(item, "date", "created_at", "createdAt"),
+            "type": own_type,
+            "date": pick(item, "ownDate", "date"),
             "points": as_int(pick(item, "points")),
-            "avatar": avatar_url(pick(item, "machine_avatar", "avatar")),
+            "blood": bool(item.get("blood")),
+            "avatar": avatar_url(pick(item, "avatarUrl", "avatar")),
         })
-    return [a for a in activity if a["machineId"] and a["name"]]
+    activity = [a for a in activity if a["machineId"] and a["name"]]
+    activity.sort(key=lambda a: a["date"] or "", reverse=True)
+    return activity
 
 
 def machine_details(machine_id: int) -> dict:
@@ -321,34 +322,39 @@ def fetch_seasons() -> tuple[list[dict], dict[int, str]]:
             active_name = name
 
         result = unwrap(get_json(f"/user/achievement/season/{USER_ID}/{season_id}", required=False) or {}, "data")
-        stats = result.get("season", result) if isinstance(result, dict) else {}
-        tier = pick(stats, "tier", "league")
-        rank = as_int(pick(stats, "rank", "position"))
+        played = isinstance(result, dict) and bool(result.get("season") or result.get("rank"))
+        if not played and not active:
+            continue        # HTB returns [] for seasons PJPlays didn't play
 
-        # Skip seasons PJPlays didn't play (no tier and no rank), except the active one.
-        if not tier and rank is None and not active:
-            continue
+        result = result if played else {}
+        rank = result.get("rank") or {}
+        owns = result.get("owns") or {}
+        user_flags = as_int((owns.get("user") or {}).get("flags_pawned")) or 0
+        root_flags = as_int((owns.get("root") or {}).get("flags_pawned")) or 0
+        bloods = sum(as_int((owns.get(k) or {}).get("bloods_obtained")) or 0 for k in ("user", "root"))
 
         seasons.append({
             "id": season_id,
             "name": name,
+            "subtitle": pick(raw, "subtitle"),
             "active": active,
-            "start": pick(raw, "start_date", "startDate"),
-            "end": pick(raw, "end_date", "endDate"),
-            "tier": tier,
-            "rank": rank,
-            "totalPlayers": as_int(pick(stats, "total_ranks", "total_players", "totalRanks")),
-            "points": as_int(pick(stats, "total_season_points", "points", "season_points")),
-            "flags": as_int(pick(stats, "flags", "total_flags", "owns")),
-            "flagsToNextTier": as_int(pick(stats, "flags_to_next_tier", "next_tier_flags")),
-            "nextTier": pick(stats, "next_tier"),
-            "logo": avatar_url(pick(raw, "logo", "background")),
+            "start": pick(raw, "start_date"),
+            "end": pick(raw, "end_date"),
+            "played": played,
+            "tier": pick(result.get("season") or {}, "tier"),
+            "rank": as_int(rank.get("current")),
+            "totalPlayers": as_int(rank.get("total")) or as_int(pick(raw, "players")),
+            "userFlags": user_flags if played else None,
+            "rootFlags": root_flags if played else None,
+            "totalMachines": as_int(owns.get("total_machines")),
+            "bloods": bloods or None,
+            "logo": avatar_url(pick(raw, "logo")),
         })
 
     seasons.sort(key=lambda s: s["id"], reverse=True)
 
     seasonal_ids: dict[int, str] = {}
-    machines_raw = unwrap(get_json("/season/machines", required=False) or {}, "data")
+    machines_raw = unwrap(get_json("/season/machines", required=False) or {}, "data")  # HTTP 400 as of Dec 2026
     if isinstance(machines_raw, list) and active_name:
         for raw in machines_raw:
             machine_id = as_int(pick(raw, "id"))
@@ -375,7 +381,7 @@ def main() -> int:
 
         machines = merge_machines(activity, seasonal_ids)
         recent = [
-            {k: a[k] for k in ("name", "type", "date", "points")}
+            {k: a[k] for k in ("name", "type", "date", "points", "blood")}
             for a in activity[:8]
         ]
 

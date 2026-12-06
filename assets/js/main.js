@@ -131,9 +131,10 @@ function seasonCard(season) {
     ? `#${num(season.rank)}${num(season.totalPlayers) ? ` <small>/ ${num(season.totalPlayers)}</small>` : ''}`
     : '—';
   const facts = [
-    num(season.points) && `${num(season.points)} pts`,
-    num(season.flags) && `${num(season.flags)} flags`,
-    season.nextTier && num(season.flagsToNextTier) && `${num(season.flagsToNextTier)} flags to ${esc(season.nextTier)}`
+    Number.isFinite(season.rootFlags) && `${num(season.rootFlags)} root flag${season.rootFlags === 1 ? '' : 's'}`,
+    Number.isFinite(season.userFlags) && `${num(season.userFlags)} user flag${season.userFlags === 1 ? '' : 's'}`,
+    num(season.totalMachines) && `${num(season.totalMachines)} season machines`,
+    season.bloods && `${num(season.bloods)} blood${season.bloods === 1 ? '' : 's'}`
   ].filter(Boolean);
   const dates = [fmtDate(season.start), fmtDate(season.end)].filter(Boolean).join(' – ');
 
@@ -141,8 +142,9 @@ function seasonCard(season) {
     <article class="card season-card${season.active ? ' season-card--active' : ''}">
       <p class="meta">${season.active ? '<span class="status">Active</span> ' : ''}${esc(dates)}</p>
       <h3>${esc(season.name)}</h3>
+      ${season.subtitle ? `<p class="season-subtitle">${esc(season.subtitle)}</p>` : ''}
       <dl class="season-stats">
-        <div><dt>Tier</dt><dd>${esc(season.tier || 'Unranked')}</dd></div>
+        <div><dt>Tier</dt><dd>${esc(season.tier || (season.played === false ? 'Not joined yet' : 'Unranked'))}</dd></div>
         <div><dt>Rank</dt><dd>${rank}</dd></div>
       </dl>
       ${facts.length ? `<ul class="tags">${facts.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
@@ -168,7 +170,7 @@ function renderRecent(container, recent) {
     <p class="eyebrow">Recent activity</p>
     <ol class="htb-recent">${recent.map((item) => `
       <li>
-        <span class="htb-recent__type">${item.type === 'root' ? 'root' : 'user'}</span>
+        <span class="htb-recent__type">${item.type === 'root' ? 'root' : 'user'}${item.blood ? ' 🩸' : ''}</span>
         <strong>${esc(item.name)}</strong>
         <time datetime="${esc(item.date)}">${esc(fmtDate(item.date) || '')}</time>
       </li>`).join('')}

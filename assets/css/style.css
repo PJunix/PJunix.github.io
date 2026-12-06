@@ -841,3 +841,9 @@ pre {
   flex-basis: 100%;
   white-space: nowrap;
 }
+
+.season-subtitle {
+  margin: -.35rem 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
