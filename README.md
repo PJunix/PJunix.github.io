@@ -37,6 +37,26 @@ Then visit `http://localhost:8000`. Check desktop and mobile widths, page naviga
 
 Edit the project articles in `projects.html`. Replace the clearly marked LinkedIn and email placeholders in `contact.html` only with details intended for public release. The GitHub link is `https://github.com/PJunix`.
 
+## Hack The Box sync
+
+`scripts/sync_htb.py` runs daily via `.github/workflows/sync-htb.yml` and writes:
+
+```text
+data/htb-stats.json     profile stats, rank progress, recent owns
+data/htb-seasons.json   tier / rank for every Season played
+data/htb-machines.json  rooted machines (merged, never removed)
+```
+
+Setup (once):
+
+1. On Hack The Box, open your profile settings and create an **App Token**.
+2. In this repo: **Settings → Secrets and variables → Actions → New repository secret**, name `HTB_APP_TOKEN`, paste the token.
+3. **Actions → Sync HTB profile → Run workflow.** Tick *inspect* for a dry run that prints response shapes (keys only, no values).
+
+The token only lives in GitHub's encrypted secrets; it is never committed or printed. If the token expires, the run fails and the site keeps showing the last good data.
+
+To link a walkthrough, set `"walkthrough": "writeups/<machine>.html"` on that machine in `data/htb-machines.json`.
+
 ## Theme
 
 Theme values live at the top of `assets/css/style.css` as CSS custom properties. Adjust colors, typography, or content width there to preserve consistent visual language across all pages.

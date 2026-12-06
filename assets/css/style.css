@@ -672,7 +672,7 @@ pre {
 /* HTB profile statistics */
 .htb-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 1rem;
   margin: 1.5rem 0 2rem;
 }
@@ -689,4 +689,155 @@ pre {
   .htb-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* ---------- HTB: rank progress, recent activity, seasons, filter ---------- */
+
+.htb-home .htb-updated {
+  margin: .75rem 0 0;
+}
+
+.htb-progress {
+  margin: 1rem 0 .25rem;
+  max-width: 520px;
+}
+
+.htb-progress__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font: .75rem var(--mono);
+}
+
+.htb-progress__track {
+  height: 6px;
+  margin-top: .35rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.htb-progress__track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+}
+
+.htb-recent-wrap:empty {
+  display: none;
+}
+
+.htb-recent {
+  list-style: none;
+  margin: .5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.htb-recent li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.htb-recent__type {
+  color: var(--accent-strong);
+  font: .75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.htb-recent time {
+  color: var(--muted);
+  font: .78rem var(--mono);
+}
+
+.season-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.season-card--active {
+  border-color: var(--accent-deep);
+  box-shadow: 0 0 0 1px var(--accent-deep), var(--shadow);
+}
+
+.season-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin: .75rem 0;
+}
+
+.season-stats dt {
+  color: var(--muted);
+  font: .72rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.season-stats dd {
+  margin: .1rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+.season-stats small {
+  color: var(--muted);
+  font: .75rem var(--mono);
+}
+
+.machine-filter {
+  display: flex;
+  gap: .5rem;
+  align-self: end;
+}
+
+.filter-chip {
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font: .78rem var(--mono);
+  cursor: pointer;
+}
+
+.filter-chip:hover,
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--accent-deep);
+  color: var(--accent-strong);
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.filter-chip span {
+  opacity: .7;
+}
+
+@media (max-width: 560px) {
+  .htb-recent li {
+    grid-template-columns: 3.5rem 1fr;
+  }
+
+  .htb-recent time {
+    grid-column: 2;
+  }
+}
+
+.machine-filter[hidden] {
+  display: none;
+}
+
+.machine-card .tags {
+  margin: 0 0 1rem;
+}
+
+.machine-grid .machine-actions .button {
+  flex-basis: 100%;
+  white-space: nowrap;
 }

@@ -1,0 +1,49 @@
+name: Sync HTB profile
+
+on:
+  schedule:
+    - cron: "17 1 * * *"     # daily, 06:47 IST
+  workflow_dispatch:
+    inputs:
+      inspect:
+        description: "Only print response shapes (keys/types), write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-htb
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch HTB profile data
+        env:
+          HTB_APP_TOKEN: ${{ secrets.HTB_APP_TOKEN }}
+        run: python scripts/sync_htb.py ${{ inputs.inspect && '--inspect' || '' }}
+
+      - name: Commit updated data
+        if: ${{ !inputs.inspect }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "HTB data unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Update HTB profile data"
+          git push

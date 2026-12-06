@@ -114,18 +114,45 @@
 </div>
 </div>
 </section>
-<!-- HTB machines -->
+<!-- HTB profile, seasons and machines: rendered from data/*.json -->
+<section class="section" id="hack-the-box">
+<div class="container">
+<div class="section-heading">
+<div>
+<p class="eyebrow">Hack The Box · PJPlays</p>
+<h2>Profile at a glance.</h2>
+</div>
+<p class="section-copy">Stats sync daily from my public HTB profile. <a href="https://app.hackthebox.com/public/users/1910661" target="_blank" rel="noopener noreferrer">View my public HTB profile ↗</a></p>
+</div>
+<div class="htb-stats-grid" id="htb-stats" aria-live="polite"></div>
+<div class="htb-recent-wrap" id="htb-recent" aria-live="polite"></div>
+</div>
+</section>
+<section class="section section--surface" id="htb-seasons-section">
+<div class="container">
+<div class="section-heading">
+<div>
+<p class="eyebrow">Seasons</p>
+<h2>Seasonal results.</h2>
+</div>
+<p class="section-copy">Tier and leaderboard position for each HTB Season I've played.</p>
+</div>
+<div class="grid card-grid season-grid" id="htb-seasons" aria-live="polite"></div>
+</div>
+</section>
 <section class="section">
 <div class="container">
 <div class="section-heading">
 <div>
-<p class="eyebrow">Hack The Box</p>
+<p class="eyebrow">Machines</p>
 <h2>Machines completed.</h2>
 </div>
-<p class="section-copy">Machines completed through hands-on practice. <a href="https://app.hackthebox.com/public/users/1910661" target="_blank" rel="noopener noreferrer">View my public HTB profile ↗</a></p>
+<div class="machine-filter" id="machine-filter" role="group" aria-label="Filter machines" hidden>
+<button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All <span data-count="all"></span></button>
+<button type="button" class="filter-chip" data-filter="seasonal" aria-pressed="false">Seasonal <span data-count="seasonal"></span></button>
 </div>
-<div class="htb-stats-grid" id="htb-stats" aria-live="polite"></div>
-<div aria-live="polite" class="card-grid machine-grid" id="machine-grid"></div>
+</div>
+<div aria-live="polite" class="grid card-grid machine-grid" id="machine-grid"></div>
 </div>
 </section>
 </main>
