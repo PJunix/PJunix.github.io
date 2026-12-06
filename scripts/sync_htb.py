@@ -35,6 +35,7 @@ from urllib.request import Request, urlopen
 USER_ID = int(os.environ.get("HTB_USER_ID", "1910661"))
 BASE = os.environ.get("HTB_API_BASE", "https://labs.hackthebox.com").rstrip("/")
 API = f"{BASE}/api/v4"
+API_ROOT = f"{BASE}/api"
 APP_URL = "https://app.hackthebox.com"
 ACHIEVEMENT_URL = "https://labs.hackthebox.com/achievement/machine"
 CDN_HOST = "https://cdn.services-k8s.prod.aws.htb.systems"   # host of the existing /content/... logos
@@ -64,7 +65,8 @@ def token() -> str:
 
 
 def get_json(path: str, *, required: bool = True):
-    url = f"{API}{path}"
+    # Paths starting with /v5/ etc. are taken from /api; everything else is v4.
+    url = f"{API_ROOT}{path}" if path.startswith("/v") and path[2:3].isdigit() else f"{API}{path}"
     request = Request(url, headers={
         "Accept": "application/json",
         "Authorization": f"Bearer {token()}",
@@ -205,23 +207,44 @@ def fetch_profile() -> dict:
 # Activity -> machines
 # --------------------------------------------------------------------------- #
 
+ACTIVITY_PATHS = (
+    "/user/profile/activity/{uid}",
+    "/profile/activity/{uid}",
+    "/v5/user/profile/activity/{uid}",
+    "/v5/user/{uid}/activity",
+)
+
+
 def fetch_activity() -> list[dict]:
-    payload = get_json(f"/user/profile/activity/{USER_ID}")
-    items = unwrap(payload, "profile", "activity")
-    if not isinstance(items, list):
-        raise SyncError("Activity response is not a list; run with --inspect.")
+    """Recent owns. Optional: HTB has moved this endpoint before."""
+    items = None
+    for template in ACTIVITY_PATHS:
+        path = template.format(uid=USER_ID)
+        payload = get_json(path, required=False)
+        if payload is None:
+            continue
+        found = unwrap(payload, "profile", "activity")
+        if not isinstance(found, list):
+            found = unwrap(payload, "data")
+        if isinstance(found, list):
+            print(f"  activity from {path}")
+            items = found
+            break
+    if items is None:
+        print("  activity unavailable on all known endpoints; skipping recent owns")
+        return []
 
     activity = []
     for item in items:
         if not isinstance(item, dict):
             continue
-        if str(pick(item, "object_type", default="")).lower() != "machine":
+        if str(pick(item, "object_type", "objectType", default="")).lower() != "machine":
             continue
         activity.append({
-            "machineId": as_int(pick(item, "id")),
+            "machineId": as_int(pick(item, "id", "object_id", "objectId")),
             "name": pick(item, "name"),
             "type": str(pick(item, "type", default="")).lower(),   # "user" or "root"
-            "date": pick(item, "date"),
+            "date": pick(item, "date", "created_at", "createdAt"),
             "points": as_int(pick(item, "points")),
             "avatar": avatar_url(pick(item, "machine_avatar", "avatar")),
         })
