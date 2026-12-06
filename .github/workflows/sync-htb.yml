@@ -32,7 +32,7 @@ jobs:
 
       - name: Fetch HTB profile data
         env:
-          HTB_APP_TOKEN: ${{ secrets.HTB_APP_TOKEN }}
+          PJP_APP_TOKEN: ${{ secrets.PJP_APP_TOKEN }}
         run: python scripts/sync_htb.py ${{ inputs.inspect && '--inspect' || '' }}
 
       - name: Commit updated data

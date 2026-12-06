@@ -2,7 +2,7 @@
 """Sync PJPlays' Hack The Box profile into static JSON files for the site.
 
 Runs in GitHub Actions with an HTB App Token stored as the repository secret
-HTB_APP_TOKEN. The token is only ever sent to HTB in the Authorization header;
+PJP_APP_TOKEN. The token is only ever sent to HTB in the Authorization header;
 it is never written to disk or printed (Actions logs on a public repo are public).
 
 Endpoints used are the ones HTB's own Discord bot (hackthebox/Hackster) calls:
@@ -57,9 +57,9 @@ class SyncError(RuntimeError):
 # --------------------------------------------------------------------------- #
 
 def token() -> str:
-    value = os.environ.get("HTB_APP_TOKEN", "").strip()
+    value = os.environ.get("PJP_APP_TOKEN", "").strip()
     if not value:
-        raise SyncError("HTB_APP_TOKEN is not set. Add it under Settings > Secrets and variables > Actions.")
+        raise SyncError("PJP_APP_TOKEN is not set. Add it under Settings > Secrets and variables > Actions.")
     return value
 
 

@@ -50,7 +50,7 @@ data/htb-machines.json  rooted machines (merged, never removed)
 Setup (once):
 
 1. On Hack The Box, open your profile settings and create an **App Token**.
-2. In this repo: **Settings → Secrets and variables → Actions → New repository secret**, name `HTB_APP_TOKEN`, paste the token.
+2. In this repo: **Settings → Secrets and variables → Actions → New repository secret**, name `PJP_APP_TOKEN`, paste the token.
 3. **Actions → Sync HTB profile → Run workflow.** Tick *inspect* for a dry run that prints response shapes (keys only, no values).
 
 The token only lives in GitHub's encrypted secrets; it is never committed or printed. If the token expires, the run fails and the site keeps showing the last good data.
