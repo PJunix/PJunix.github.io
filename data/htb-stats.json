@@ -4,7 +4,7 @@
     "rankLabel": "Hacker",
     "nextRank": "Pro Hacker",
     "rankProgress": 0,
-    "globalRank": 993,
+    "globalRank": 1008,
     "points": 8,
     "machinesRooted": 21,
     "userFlags": 22,
@@ -12,7 +12,7 @@
     "respects": 1,
     "country": "India",
     "profileUrl": "https://app.hackthebox.com/public/users/1910661",
-    "updatedAt": "2026-12-11T16:28:23+00:00"
+    "updatedAt": "2026-12-12T15:38:47+00:00"
   },
   "recent": [
     {
@@ -47,14 +47,14 @@
       "name": "Connected",
       "type": "root",
       "date": "2026-06-07T17:51:31.000Z",
-      "points": 20,
+      "points": 0,
       "blood": false
     },
     {
       "name": "Connected",
       "type": "user",
       "date": "2026-06-07T11:13:28.000Z",
-      "points": 10,
+      "points": 0,
       "blood": false
     },
     {
