@@ -64,3 +64,7 @@ Theme values live at the top of `assets/css/style.css` as CSS custom properties.
 ## GitHub Pages deployment
 
 Because this is the `PJunix.github.io` repository, GitHub Pages can publish from the repository root on the default publishing branch. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, and select the appropriate branch and `/ (root)` folder if Pages is not already enabled. No build command is required. Relative internal paths keep the site compatible with direct file opening and GitHub Pages.
+
+## Responsible disclosures
+
+The homepage and writeups index link to `disclosures/amc.html`, a public summary based on the private AMC report and written acknowledgment. Only the redacted acknowledgment image is published. Original reports and member evidence remain outside the repository.

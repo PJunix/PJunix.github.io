@@ -895,3 +895,19 @@ pre {
   color: var(--muted);
   font-size: .9rem;
 }
+
+/* Responsible disclosure case study */
+.disclosure-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 2rem; }
+.disclosure-page .split > * { min-width: 0; }
+.disclosure-page #acknowledgment { scroll-margin-top: 5rem; }
+.disclosure-history { margin: 0; padding: 0; list-style: none; }
+.disclosure-history li { border-left: 1px solid var(--accent-deep); padding: 0 0 1.8rem 1.5rem; }
+.disclosure-history li:last-child { padding-bottom: 0; }
+.disclosure-history time { display: block; color: var(--accent-strong); font: .8rem var(--mono); margin-bottom: .5rem; }
+.disclosure-history strong { display: block; }
+.disclosure-history p { color: var(--muted); margin: .5rem 0 0; }
+.disclosure-quote { margin: 0 0 1.5rem; border-left: 2px solid var(--accent); padding: .5rem 0 .5rem 1.25rem; color: var(--text); }
+.disclosure-quote p { margin: 0; }
+.disclosure-evidence { margin: 2rem 0 0; max-width: 440px; }
+.disclosure-evidence img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+.disclosure-evidence figcaption { margin-top: .75rem; font-size: .85rem; }

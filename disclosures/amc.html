@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMC Responsible Disclosure - PJunix</title>
+<meta name="description" content="A responsible disclosure to Ahmedabad Municipal Corporation concerning membership-card access control, with resolution confirmed in December 2026.">
+<meta property="og:title" content="AMC Responsible Disclosure - PJunix">
+<meta property="og:description" content="A public summary, disclosure timeline and redacted acknowledgment of an access-control report.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body class="disclosure-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="brand" href="../index.html">PJunix</a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation">
+      Menu
+    </button>
+
+    <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../writeups.html">Writeups</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container">
+<p class="eyebrow">Responsible disclosure / December 2026</p>
+<h1>Membership-card access control at AMC</h1>
+<p class="hero-copy">My first real-world vulnerability disclosure, acknowledged by Ahmedabad Municipal Corporation's E-Governance Department.</p>
+<p class="status">Resolution confirmed by AMC &middot; 15 Dec 2026</p>
+<p><a href="../index.html#disclosure">Back to portfolio</a></p>
+</div></section>
+<section class="section"><div class="container split">
+<div><p class="eyebrow">01 / Finding</p><h2>Personal information behind a missing access check.</h2></div>
+<div class="prose">
+<p>During my testing, I observed sports-complex membership cards belonging to other people being displayed without signing in. The cards contained personal information, including names, residential addresses and mobile numbers. Some also included photographs and membership details.</p>
+<p>I documented this as a suspected insecure direct object reference (IDOR), or missing object-level authorization, and prepared a private report for AMC.</p>
+<p>The concern was unauthorized access to personal information. The report did not establish the total number of affected records or demonstrate the ability to modify or delete them. No verified CVSS score is claimed here.</p>
+</div></div></section>
+<section class="section section--surface"><div class="container split">
+<div><p class="eyebrow">02 / Contribution</p><h2>From observation to a private report.</h2></div>
+<div class="prose">
+<p>I documented the observed behavior, potential privacy impact and supporting evidence, then submitted the report privately to the municipality on 12 December 2026.</p>
+<p>The report recommended server-side authorization for each membership-card request, with access restricted to the relevant member or authorized staff. It also recommended equivalent checks for related images and downloads, and a separate minimal-information view if public verification was needed.</p>
+<p>These were my recommendations. AMC's reply confirmed resolution but did not describe the implementation of the fix.</p>
+</div></div></section>
+<section class="section"><div class="container split">
+<div><p class="eyebrow">03 / Timeline</p><h2>Reported, reviewed and acknowledged.</h2></div>
+<ol class="disclosure-history">
+<li><time datetime="2026-12-09">9 December 2026</time><strong>Report prepared</strong><p>Documented the finding and its limitations in my research notes.</p></li>
+<li><time datetime="2026-12-12">12 December 2026</time><strong>Private report submitted</strong><p>Sent the disclosure to AMC.</p></li>
+<li><time datetime="2026-12-14">14 December 2026</time><strong>Internally escalated</strong><p>The E-Governance Department forwarded the report for action.</p></li>
+<li><time datetime="2026-12-15">15 December 2026</time><strong>Resolution confirmed</strong><p>The vendor reported resolution at 5:22 PM IST. AMC thanked me and confirmed review and resolution at 5:45 PM IST, within 72 hours of submission.</p></li>
+</ol></div></section>
+<section class="section section--surface" id="acknowledgment"><div class="container split">
+<div><p class="eyebrow">04 / Acknowledgment</p><h2>Written confirmation from AMC.</h2></div>
+<div class="prose">
+<blockquote class="disclosure-quote"><p>&ldquo;First of all we are quite grateful to you for bringing the issue to us, and please note that the issue has been reviewed and resolved now.&rdquo;</p></blockquote>
+<p>E-Governance Department<br>Ahmedabad Municipal Corporation<br><time datetime="2026-12-15">15 December 2026</time></p>
+<figure class="disclosure-evidence"><a href="../assets/images/amc-acknowledgment.png"><img src="../assets/images/amc-acknowledgment.png" alt="AMC email thanking Jaytul Pansuriya and confirming resolution on 15 December 2026, with private details blurred." width="1485" height="2100" loading="lazy"></a><figcaption>Redacted correspondence. Select the image to view the full page.</figcaption></figure>
+</div></div></section>
+<section class="section"><div class="container split">
+<div><p class="eyebrow">05 / Scope</p><h2>What this record establishes.</h2></div>
+<div class="prose">
+<p>The unauthenticated-access finding is based on my reported testing. The original screenshots show displayed records but do not independently establish browser session state. The report did not include a raw request capture showing the absence of authentication.</p>
+<p>The resolution status is based on AMC's written confirmation. This page does not claim an independent verification of the deployed fix.</p>
+<p>Member information, record identifiers, affected URLs and reproduction steps are omitted from this public summary. The private report and original evidence remain outside this site.</p>
+<p>For me, this disclosure was a chance to turn an observation into a clear report, communicate its limits and follow the response through to acknowledgment.</p>
+<a class="button button--secondary" href="../index.html#disclosure">Return to portfolio</a>
+</div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+
+    <span>
+      © 2026 PJunix · Built for learning, research, and curiosity.
+    </span>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="../about.html">About</a>
+      <a href="../writeups.html">Writeups</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+
+  </div>
+</footer>
+</body></html>
