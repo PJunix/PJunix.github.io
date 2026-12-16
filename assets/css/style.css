@@ -165,7 +165,6 @@ button:focus-visible {
 
 .eyebrow,
 .meta,
-.terminal,
 .kicker {
   color: var(--accent);
   font: 700 .75rem/1.4 var(--mono);
@@ -240,13 +239,79 @@ h3 {
   color: var(--text);
 }
 
-.terminal {
-  display: inline-block;
-  padding: .65rem .8rem;
-  border-left: 2px solid var(--accent);
-  background: var(--surface);
-  letter-spacing: 0;
-  text-transform: none;
+.disclosure-link {
+  font: 700 .9rem var(--mono);
+  text-underline-offset: .3em;
+}
+
+#disclosure {
+  scroll-margin-top: 5rem;
+}
+
+#disclosure .eyebrow {
+  margin-top: 0;
+}
+
+.disclosure-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .9rem;
+  color: var(--text);
+}
+
+.disclosure-timeline li {
+  position: relative;
+  padding: 1rem .5rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.disclosure-timeline li::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.disclosure-timeline li:last-child::before {
+  box-shadow: 0 0 0 5px var(--surface-raised);
+  background: var(--accent-strong);
+}
+
+.disclosure-timeline time {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--accent-strong);
+  font: 700 .8rem var(--mono);
+}
+
+@media (max-width: 560px) {
+  .disclosure-timeline {
+    grid-template-columns: 1fr;
+    margin-left: .3rem;
+  }
+
+  .disclosure-timeline li {
+    padding: 0 0 1.3rem 1.25rem;
+    border-top: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .disclosure-timeline li:last-child {
+    border-color: transparent;
+    padding-bottom: 0;
+  }
+
+  .disclosure-timeline li::before {
+    top: 3px;
+    left: -5px;
+  }
 }
 
 .section {
@@ -618,31 +683,19 @@ h3 {
 }
 
 .machine-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
+  display: grid;
+  gap: .65rem;
   margin-top: auto;
-}
-
-.machine-actions .button {
-  flex: 1 1 150px;
   text-align: center;
-}
-
-@media (max-width: 700px) {
-  .machine-actions {
-    flex-direction: column;
-  }
-
-  .machine-actions .button {
-    width: 100%;
-  }
 }
 
 /* Copy buttons for code blocks */
 
 pre {
   position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-top: 2.8rem;
 }
 
 .code-copy {
@@ -835,11 +888,6 @@ pre {
 
 .machine-card .tags {
   margin: 0 0 1rem;
-}
-
-.machine-grid .machine-actions .button {
-  flex-basis: 100%;
-  white-space: nowrap;
 }
 
 .season-subtitle {
